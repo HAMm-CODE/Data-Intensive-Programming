@@ -1097,7 +1097,25 @@ deltatable.toDF().sort(F.desc("Start_Time")).show()
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ???
+# MAGIC
+# MAGIC 1  - Parquet stores data column-wise, which allows faster queries for specific columns.
+# MAGIC   - Parquet preserves types, unlike CSV where everything is read as string unless explicitly cast.
+# MAGIC   - Parquet is more compact, saving storage and I/O.
+# MAGIC
+# MAGIC 1b)* **Not human-readable:** You cannot open it easily in a text editor.
+# MAGIC * **Less flexible for ad-hoc editing:** CSV can be quickly modified with a simple editor.
+# MAGIC * **Tool compatibility:** Some older tools may not support Parquet.
+# MAGIC
+# MAGIC Csv can be used for **small datasets**, **quick sharing**, or when **human readability** is important.
+# MAGIC
+# MAGIC 2.JSON, ORC, Avro, XML, Delta etc.
+# MAGIC
+# MAGIC * Yes, Spark can read from **databases**and cloud sources.eg
+# MAGIC   * JDBC sources like MySQL, PostgreSQL
+# MAGIC   * NoSQL databases like MongoDB, Cassandra
+# MAGIC   * Streaming sources like Kafka
+# MAGIC   
+# MAGIC
 
 # COMMAND ----------
 
@@ -1115,4 +1133,6 @@ deltatable.toDF().sort(F.desc("Start_Time")).show()
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ???
+# MAGIC Use of AI tools:
+# MAGIC Yes, I used an AI assistant (ChatGPT) while doing this exercise. It helped me by explaining how to handle schema mismatches and type casting for Delta merges and also C
+# MAGIC clarifying concepts about column types data conversions (e.g., Fahrenheit → Celsius).
